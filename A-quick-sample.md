@@ -23,7 +23,7 @@ level_setpoint ;plc1 ;holding  ;2       ;Level setpoint
 valve_open     ;plc1 ;coil     ;0       ;Open valve
 valve_close    ;plc1 ;coil     ;1       ;Close valve
 ```
-And import it into the ensemple:
+And import it into the ensemble:
 ```python
 ensemble.import_tags("vars1.csv")
 ```
