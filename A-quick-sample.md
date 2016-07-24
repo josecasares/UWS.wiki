@@ -13,13 +13,13 @@ ensemble["plc1"]=MBPLC("127.0.0.1")
 ```
 The fastest way to define **tags** is trough a CSV file. For example, create the file _vars1.csv_:
 ```csv
-Name;PLC;Memory;Element;Description
-nivel;plc1;register;0;Nivel
-boya_minimo;plc1;input;1;Nivel mínimo
-boya_maximo;plc1;input;3;Nivel máximo
-valvula_abierta;plc1;input;4;Válvula abierta
-valvula_cerrada;plc1;input;5;Válvula cerrada
-consigna_nivel;plc1;holding;2;Consigna de nivel
-valvula_abrir;plc1;coil;0;Abrir válvula
-valvula_cerrar;plc1;coil;1;Cerrar válvula
+Name           ;PLC  ;Memory   ;Element ;Description
+level          ;plc1 ;register ;0       ;Level
+float_min      ;plc1 ;input    ;1       ;Minimum level
+float_max      ;plc1 ;input    ;3       ;Maximum level
+valve_opened   ;plc1 ;input    ;4       ;Valve is opened
+valve_closed   ;plc1 ;input    ;5       ;Valve is closed
+level_setpoint ;plc1 ;holding  ;2       ;Level setpoint
+valve_open     ;plc1 ;coil     ;0       ;Open valve
+valve_close    ;plc1 ;coil     ;1       ;Close valve
 ```
