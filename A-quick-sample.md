@@ -31,5 +31,18 @@ Now, we only have to **deploy** the engine (it does some important things, as st
 ```python
 ensemble.deploy()
 
-UWServer(ensemble,8080,8081)
-``` 
+UWServer(ensemble,80,8081)
+```
+### Programming the interface
+The interface is defined in HTML. There are some files in Javascript and CSS that take care of the communication, representation and so on. You only must keep them and this structure in your html:
+```html
+<html>
+<head>
+<script src="uws/jquery.js"></script>
+<script src="uws/j.js"></script>
+</head>
+<body>
+
+</body>
+</html>
+```
