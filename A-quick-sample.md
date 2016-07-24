@@ -15,8 +15,6 @@ The fastest way to define **tags** is trough a CSV file. For example, create the
 ```csv
 Name           ;PLC  ;Memory   ;Element ;Description
 level          ;plc1 ;register ;0       ;Level
-float_min      ;plc1 ;input    ;1       ;Minimum level
-float_max      ;plc1 ;input    ;3       ;Maximum level
 valve_opened   ;plc1 ;input    ;4       ;Valve is opened
 valve_closed   ;plc1 ;input    ;5       ;Valve is closed
 level_setpoint ;plc1 ;holding  ;2       ;Level setpoint
@@ -27,11 +25,11 @@ And import it into the ensemble:
 ```python
 ensemble.import_tags("vars1.csv")
 ```
-Now, we only have to **deploy** the engine (it does some important things, as starting the communication), and to launch the **web server**. The webserver needs two ports; the first one is for the browser, and tipically is port 80.
+Now, we only have to **deploy** the engine (it does some important things, as starting the communication), and to launch the **web server**. The webserver needs two ports; the first one is for the browser, and tipically is the port 80.
 ```python
 ensemble.deploy()
 
-UWServer(ensemble,80,8081)
+UWServer(ensemble,8080,8081)
 ```
 ### Programming the interface
 The interface is defined in HTML. There are some files in Javascript and CSS that take care of the communication, representation and so on. You only must keep them and this structure in your html:
@@ -46,3 +44,36 @@ The interface is defined in HTML. There are some files in Javascript and CSS tha
 </body>
 </html>
 ```
+One aesthetically good option is using a image as a background, and inserting a title. So, inside the _body_ tag, we can include:
+```html
+<div class="fondo"><img src="deposito.png"/></div>
+<div>
+<div class="title">Level control with UWS</div>
+```
+Each referente to a tag is made trough the attribute _data-dir_. Every time UWS sees _data-dir_, it transform the tag in a dynamic content. For example, the level can be shown this way:
+```html
+<div class="content" style="left:350px;top:320px">
+   Level:<span data-dir="level">0</span>%
+</div>
+```
+Notice we have used a _span_ tag, not editable. If the value is writable, as a setpoint, the correct tag is an _input_:
+```html
+<div class="content" style="left:350px;top:355px">
+   Setpoint:<input type="text" data-dir="level_setpoint"/>%
+</div>
+```
+If you want to simply show or hide an element, use a _div_:
+```html
+<div class="content" style="left:950px;top:500px" data-dir="valvule_opened">OPENED</div>
+<div class="content" style="left:950px;top:530px" data-dir="valvule_closed">CLOSED</div>
+```
+And if you require a digital command, your tag is a _checkbox_:
+```html
+<div class="content" style="left:1050px;top:500px">
+   <input type="checkbox" data-dir="valvula_abrir"/>OPEN
+</div>
+<div class="content" style="left:1050px;top:530px">
+   <input type="checkbox" data-dir="valvula_cerrar"/>CLOSE
+</div>
+```
+Now you can open your browser, type _http://localhost_, and you should see your SCADA.
