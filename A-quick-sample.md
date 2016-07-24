@@ -23,3 +23,13 @@ level_setpoint ;plc1 ;holding  ;2       ;Level setpoint
 valve_open     ;plc1 ;coil     ;0       ;Open valve
 valve_close    ;plc1 ;coil     ;1       ;Close valve
 ```
+And import it into the ensemple:
+```python
+ensemble.import_tags("vars1.csv")
+```
+Now, we only have to **deploy** the engine (it does some important things, as starting the communication), and to launch the **web server**. The webserver needs two ports; the first one is for the browser, and tipically is port 80.
+```python
+ensemble.deploy()
+
+UWServer(ensemble,8080,8081)
+``` 
