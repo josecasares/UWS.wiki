@@ -1,7 +1,25 @@
 A project in UWS is composed by two elements: the engine and the interface. The main function of the engine is communicate (with controllers, databases, interfaces, etc.). The interface is the graphical representation of data towards the humans.
 In this sample we will build a SCADA that communicates with a controller via Modbus TCP.
 ### Programming the engine
-The engine code is built in Python. The first thing we have to do is importing the UWS code:
+The engine code is built in Python. The first thing we have to do is importing the UWS code. After this, we must create an **ensemble** (a group of controllers, tags, alarms, trends, and all this stuf):
 ```python
 from UWServerModule import *
+
+ensemble=Ensemble()
+```
+The next step is define the **controller**, whose IP is for example _127.0.0.1_. Let's name it _plc1_.
+```python
+ensemble["plc1"]=MBPLC("127.0.0.1")
+```
+The fastest way to define **tags** is trough a CSV file. For example, create the file _vars1.csv_:
+```csv
+Name;PLC;Memory;Element;Description
+nivel;plc1;register;0;Nivel
+boya_minimo;plc1;input;1;Nivel mínimo
+boya_maximo;plc1;input;3;Nivel máximo
+valvula_abierta;plc1;input;4;Válvula abierta
+valvula_cerrada;plc1;input;5;Válvula cerrada
+consigna_nivel;plc1;holding;2;Consigna de nivel
+valvula_abrir;plc1;coil;0;Abrir válvula
+valvula_cerrar;plc1;coil;1;Cerrar válvula
 ```
