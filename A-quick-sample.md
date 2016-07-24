@@ -77,3 +77,4 @@ And if you require a digital command, your tag is a _checkbox_:
 </div>
 ```
 Now you can open your browser, type _http://localhost_, and you should see your SCADA.
+![UWS](http://josecasares.com/wp-content/uploads/deposito-con-uws.png)
