@@ -14,5 +14,6 @@ That's all. Now you can build and test your SCADA.
 ### Notes about the web server
 UWS raises up its own web server, so you don't have to worry about installing aditional software. However, you will need to reserve two TCP ports for:
 * Web interface. That is the port for the HTTP files. Browser retrieve them through port 80, unless you explicitly ask for another one (_http://url:port/path_).
-* SCADA communication. This port enables a websocket for a fast bydirectional asynchronous data communication. You can use anyone you prefer.
+* SCADA communication. This port enables a websocket for a fast bidirectional asynchronous data communication. You can use anyone you prefer.
+
 Obviously, these ports must be used exclusively by UWS. And they must be open if you work behind a firewall.
