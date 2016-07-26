@@ -6,7 +6,7 @@ pip install SQLAlchemy
 pip install pymodbus3
 ...
 ```
-Or alternativelly you can use _setup.py_:
+Or alternativelly you can use _setup.py_ if you don't mind installing them all:
 ```
 py setup.py install
 ```
