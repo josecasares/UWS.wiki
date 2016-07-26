@@ -50,7 +50,7 @@ One aesthetically good option is using a image as a background, and inserting a 
 <div>
 <div class="title">Level control with UWS</div>
 ```
-Each referente to a tag is made trough the attribute _data-dir_. Every time UWS sees _data-dir_, it transform the tag in a dynamic content. For example, the level can be shown this way:
+Each reference to a tag is made trough the attribute _data-dir_. Every time UWS sees _data-dir_, it transforms the tag in a dynamic content. For example, the level can be shown this way:
 ```html
 <div class="content" style="left:350px;top:320px">
    Level:<span data-dir="level">0</span>%
@@ -64,16 +64,16 @@ Notice we have used a _span_ tag, not editable. If the value is writable, as a s
 ```
 If you want to simply show or hide an element, use a _div_:
 ```html
-<div class="content" style="left:950px;top:500px" data-dir="valvule_opened">OPENED</div>
-<div class="content" style="left:950px;top:530px" data-dir="valvule_closed">CLOSED</div>
+<div class="content" style="left:950px;top:500px" data-dir="valve_opened">OPENED</div>
+<div class="content" style="left:950px;top:530px" data-dir="valve_closed">CLOSED</div>
 ```
 And if you require a digital command, your tag is a _checkbox_:
 ```html
 <div class="content" style="left:1050px;top:500px">
-   <input type="checkbox" data-dir="valvula_abrir"/>OPEN
+   <input type="checkbox" data-dir="valve_open"/>OPEN
 </div>
 <div class="content" style="left:1050px;top:530px">
-   <input type="checkbox" data-dir="valvula_cerrar"/>CLOSE
+   <input type="checkbox" data-dir="valve_close"/>CLOSE
 </div>
 ```
 Now you can open your browser, type _http://localhost_, and you should see your SCADA.
