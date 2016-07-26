@@ -11,6 +11,14 @@ This diagram shows the fundamental components:
 Tags are objects that mediate in all information transferences. They can have a identification key (or not), a description (or not), they can be associated to a controller (or not). Perhaps, it sounds vague, but really allows a huge versatility. Actually, they even aren't type restricted. This is interesting in the sense that you can use customized structures. If you don't feel comfortable with this, don't worry, you always can derive your own strongly typed subclasses. For example, MBPLC class defines coils, inputs, holdings and registers.
 
 
+```
+from TagModule import *
+tag=PLC.Memory.Tag(None, None)
+tag=2
+tag=tag+1.3
+print(tag)
+3.3
+```
 
 ### PLCs
 
