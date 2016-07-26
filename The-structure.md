@@ -22,6 +22,15 @@ print(tag)
 
 ### PLCs
 
+Although tags don't need a controller, they are formally grouped into them. To be precise, a PLC contains memory areas, and these contain tags. Notice that nested classes in Python is only a way to organize them, not a real requirement. The common (but not mandatory) way to work would be define this elements:
+
+```
+from TagModule import *
+plc=PLC()
+memory=plc.create("mem1")
+tag=memory.create("tag1")
+```
+
 ### Expressions
 
 ### Alarms and Alarmgroups
