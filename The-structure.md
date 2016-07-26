@@ -5,3 +5,15 @@ The second element is the **Webserver**, whose function is managing the communic
 This diagram shows the fundamental components:
 
 ![UWS Structure](http://josecasares.com/wp-content/uploads/structure.png)
+
+### Tags
+
+### PLCs
+
+### Expressions
+
+### Alarms and Alarmgroups
+
+### Outputs
+
+### The Engine
