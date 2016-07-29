@@ -20,7 +20,7 @@ print(tag)
 3.3
 ```
 
-But the real power of a tag comes from the fact that is substriptable. This means that any other class can be notified about its changes. When the value is updated, the same happens automatically to everything that depends on it, including alarms, calculated expressions, outputs to databases, files, another controllers, and, of course, the web interface.
+But the real power of a tag comes from the fact that is a substriptable element. This means that any other class can be notified about its changes. When the value is updated, the same happens automatically to everything that depends on it, including alarms, calculated expressions, outputs to databases, files, another controllers, and, of course, the web interface.
 
 ### PLCs
 
