@@ -20,6 +20,8 @@ print(tag)
 3.3
 ```
 
+But the real power of a tag comes from the fact that is substriptable. This means that any other class can be notified about its changes. When the value is updated, the same happens automatically to everything that depends on it, including alarms, calculated expressions, outputs to databases, files, another controllers, and, of course, the web interface.
+
 ### PLCs
 
 Although tags don't need a controller, they are formally grouped into them. To be precise, a PLC contains memory areas, and these contain tags. Notice that nested classes in Python is only a way to organize them, not a real requirement. The common (but not mandatory) way to work would be define this elements:
@@ -30,6 +32,8 @@ plc=PLC()
 memory=plc.create("mem1")
 tag=memory.create("tag1")
 ```
+
+But this structure is not a simple container, it is thought to manage communication with other elements (controllers, databases, other SCADA...). Two methods allow this purpose: _connect()_ and _disconnect()_.
 
 ### Expressions
 
