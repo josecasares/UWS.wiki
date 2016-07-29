@@ -33,7 +33,7 @@ memory=plc.create("mem1")
 tag=memory.create("tag1")
 ```
 
-But this structure is not a simple container, it is thought to manage communication with other elements (controllers, databases, other SCADA...). Two methods allow this purpose: _connect()_ and _disconnect()_.
+This structure is not a simple container, it is thought to manage communication with other elements (controllers, databases, other SCADA...). Two methods in _PLC_ class allow this purpose: _connect()_ and _disconnect()_.
 
 ### Expressions
 
