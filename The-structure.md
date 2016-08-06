@@ -77,6 +77,8 @@ In this example, after _t.set(7)_, a file will be created with the next content:
 2016-08-06 16:22:51.723446 ON Alarm! t is 7
 ```
 
+Presently, you can use this developed [Outputs](Outputs)
+
 ### The Engine
 
 ### The Webserver
