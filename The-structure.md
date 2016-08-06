@@ -86,10 +86,10 @@ The ensemble is the heart of the SCADA. It is a combination of the previous elem
 * A controller dictionary.
 * A tag dictionary.
 * An alarmgroup dictionary.
-* The method _import_tags_, that read the tags in a CSV file into the tag dictionary.
-* The method _import_alarms_, that read the alarms in a CSV file into alarms structured in alarmgroups.
-* The method _deploy_, that analyzes these alarm expressions and starts controllers communication.
+* The method _import_tags()_, that read the tags in a CSV file into the tag dictionary.
+* The method _import_alarms()_, that read the alarms in a CSV file into alarms, structured in alarmgroups.
+* The method _deploy()_, that analyzes these alarm expressions and starts controllers communication.
 
-In other words, if your project hasn't anything special, you can forget all the previous, define your tags and alarms tables and run your SCADA simply calling these three methods.
+In other words, if your project hasn't anything special, you can forget all the previous, define your tags and alarms tables and run your SCADA simply calling these three methods. If you haven't seen it yet, read [A quick sample](A quick sample).
 
 ### The Webserver
