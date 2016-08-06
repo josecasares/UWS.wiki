@@ -37,7 +37,18 @@ This structure is not a simple container, it is thought to manage communication 
 
 ### Expressions
 
-An expression is nothing more than a calculated tag.
+An expression is nothing more than a calculated tag. It is automatically updated every time one of the tags in its definition changes.
+In order to define an expression, you must pass it a tag dictionary and call the method _analyze()_. This two-steps way is thought to let you define the expression even before the dictionary is completed.
+
+```
+t=PLC.Memory.Tag()
+d={"t":t}
+e=Expression(None,"(t+2)>3",d)
+e.analyze()
+e.set(5)
+e.get()
+True
+```
 
 ### Alarms and Alarmgroups
 
