@@ -38,6 +38,7 @@ This structure is not a simple container, it is thought to manage communication 
 ### Expressions
 
 An expression is nothing more than a calculated tag. It is automatically updated every time one of the tags in its definition changes.
+
 In order to define an expression, you must pass it a tag dictionary and call the method _analyze()_. This two-steps way is thought to let you define the expression even before the dictionary is completed.
 
 ```
@@ -52,7 +53,29 @@ True
 
 ### Alarms and Alarmgroups
 
+An alarm is an expression whose value can be only _True_ of _False_. In the previous piece of code we could have defined:
+```
+a=Alarm(None,"(t+2)>3",d,"Alarm! t is {0.value}")
+```
+The real difference is in the management. Alarms should always belong to one of some alarmgroups. And these alarmgroups act every time one of their components varies. This is achieved defining outputs for the alarmgroups.
+
 ### Outputs
+
+An output is a class specialized in writing alarms in somewhere (a database, a file, etc) registering the time and any value we are interested in. An alarmgroup can have many outputs and an output can belong to many alarmgroups.
+
+```
+from OutputModule import *
+ag=AlarmGroup()
+ag.addalarm(a)
+o=SimpleFileOutput("test.txt")
+ag.addoutput(o)
+```
+
+In this example, after _t.set(7)_, a file will be created with the next content:
+
+```
+2016-08-06 16:22:51.723446 ON Alarm! t is 7
+```
 
 ### The Engine
 
