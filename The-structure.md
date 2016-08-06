@@ -79,6 +79,17 @@ In this example, after _t.set(7)_, a file will be created with the next content:
 
 Presently, you can use this developed [Outputs](Outputs)
 
-### The Engine
+### The Engine (Ensemble)
+
+The ensemble is the heart of the SCADA. It is a combination of the previous elements, and some methods that simplify your work. Going into detail:
+
+* A controller dictionary.
+* A tag dictionary.
+* An alarmgroup dictionary.
+* The method _import_tags_, that read the tags in a CSV file into the tag dictionary.
+* The method _import_alarms_, that read the alarms in a CSV file into alarms structured in alarmgroups.
+* The method _deploy_, that analyzes these alarm expressions and starts controllers communication.
+
+In other words, if your project hasn't anything special, you can forget all the previous, define your tags and alarms tables and run your SCADA simply calling these three methods.
 
 ### The Webserver
