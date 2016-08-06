@@ -90,6 +90,6 @@ The ensemble is the heart of the SCADA. It is a combination of the previous elem
 * The method _import_alarms()_, that read the alarms in a CSV file into alarms, structured in alarmgroups.
 * The method _deploy()_, that analyzes these alarm expressions and starts controllers communication.
 
-In other words, if your project hasn't anything special, you can forget all the previous, define your tags and alarms tables and run your SCADA simply calling these three methods. If you haven't seen it yet, read [A quick sample](A quick sample).
+In other words, if your project hasn't anything special, you can forget all the previous, define your tags and alarms tables and run your SCADA simply calling these three methods. If you haven't done it yet, read [A quick sample](A quick sample).
 
 ### The Webserver
