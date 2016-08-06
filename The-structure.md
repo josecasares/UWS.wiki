@@ -1,6 +1,6 @@
-UWS is composed by two important elements: the engine and the webserver. The first one is called **Ensemble**, and it manage all the fundamentals: communication with the controllers, calculations, alarms, output to another systems, subscription to information, etc. It is really a pool of objects related with themselves, with a very adaptable structure. The first thing you must do when you begin your SCADA is define this structure. But don't be scared, it's very intuitive and there are some methods to help you in common steps.
+UWS is composed by two important elements: the engine and the webserver. The first one is called **Ensemble**, and it manage all the fundamentals: communication with the controllers, calculations, alarms, output to another systems, subscription to information, etc. It is really a pool of objects related with themselves, with a very adaptable structure. The first thing you must do when you begin your SCADA is define this structure. But don't be scared, it's very intuitive and there are some methods to help you in common tasks.
 
-The second element is the **Webserver**, whose function is managing the communication between the Ensemble and the user.
+The second element is the **Webserver**, whose function is managing the communication between the Ensemble and the user via browser.
 
 This diagram shows the fundamental components:
 
@@ -13,9 +13,9 @@ Tags are objects that mediate in all information transferences. They can have a 
 
 ```
 from TagModule import *
-tag=PLC.Memory.Tag(None, None)
-tag=2
-tag=tag+1.3
+tag=PLC.Memory.Tag()
+tag.set(2)
+tag=tag.get()+1.3
 print(tag)
 3.3
 ```
@@ -24,7 +24,7 @@ But the real power of a tag comes from the fact that is a substriptable element.
 
 ### PLCs
 
-Although tags don't need a controller, they are formally grouped into them. To be precise, a PLC contains memory areas, and these contain tags. Notice that nested classes in Python is only a way to organize them, not a real requirement. The common (but not mandatory) way to work would be define this elements:
+Although tags don't need a controller, they are formally grouped into them. To be precise, a PLC contains memory areas, and these contain tags. Notice that nested classes in Python is only a way to organize them, not a real requirement. The common (but not mandatory) way to work would be define these elements:
 
 ```
 from TagModule import *
@@ -36,6 +36,8 @@ tag=memory.create("tag1")
 This structure is not a simple container, it is thought to manage communication with other elements (controllers, databases, other SCADA...). Two methods in _PLC_ class allow this purpose: _connect()_ and _disconnect()_.
 
 ### Expressions
+
+An expression is nothing more than a calculated tag.
 
 ### Alarms and Alarmgroups
 
