@@ -86,8 +86,8 @@ The ensemble is the heart of the SCADA. It is a combination of the previous elem
 * A controller dictionary.
 * A tag dictionary.
 * An alarmgroup dictionary.
-* The method _import_tags()_, that read the tags in a CSV file into the tag dictionary.
-* The method _import_alarms()_, that read the alarms in a CSV file into alarms, structured in alarmgroups.
+* The method _import_tags()_, that reads the tags in a CSV file into the tag dictionary.
+* The method _import_alarms()_, that reads the alarms in a CSV file into alarms, structured in alarmgroups.
 * The method _deploy()_, that analyzes these alarm expressions and starts controllers communication.
 
 In other words, if your project hasn't anything special, you can forget all the previous, define your tags and alarms tables and run your SCADA simply calling these three methods. If you haven't done it yet, please read [A quick sample](A quick sample).
@@ -101,7 +101,7 @@ UWS has its own webserver, defined in the class **UWServer**. The instantiation 
 * The relative path to the HTTP files in host (the default is _/www_).
 
 The communication via websocket uses a special protocol defined in the class **WSHandle**. It talks to the javascript functions defined in the library _j.js_, and data is sent in JSON.
-The code in _j.js_ is thought so that the SCADA developers don't have to worry for the details. You only have to include a call in your _html_:
+The code in _j.js_ is thought so that the SCADA developers don't have to worry for the details. You only have to include this call in your _html_:
 
 ```
 <script src="uws/jquery.js"></script>
@@ -121,11 +121,11 @@ The HTML tags available for dynamic actualization are _input_ (_text_ and _check
 ```
 There are some attributes that give you more control over the representation: _data-transform_ introduces a scaling, and _data-css_ lets you change a style element.
 
-Alarms are represented inserting in the code a _table_ tag with an attribute _data-alarmgroup_, whose content is the alarmgroup you want to represent:
+Alarms are represented inserting in the code a tag _table_  with an attribute _data-alarmgroup_, whose content is the alarmgroup you want to represent:
 
 ```
 <table class="alarms"  data-alarmgroup="alarms1">
 ```
-If you want to see a historical register, only add it the attribute _data-historical_.
+If you want to see a historical register, only add the attribute _data-historical_.
 
-Another element you can represent is a graphic trend with historical values. It is done via a _div_ with an attribute _data-trend_, whose content is the tags you want to represent separated by semicolons. However, it needs that you previously have stored these values in a database with the output _DataBaseOutput_.
+Another element you can show is a graphic trend with historical values. It is done via a _div_ with an attribute _data-trend_, whose content is the tags you want to represent separated by semicolons. However, it needs that you previously have stored these values in a database with the output _DataBaseOutput_.
