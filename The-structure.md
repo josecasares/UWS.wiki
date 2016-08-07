@@ -121,3 +121,11 @@ The HTML tags available for dynamic actualization are _input_ (_text_ and _check
 ```
 There are some attributes that give you more control over the representation: _data-transform_ introduces a scaling, and _data-css_ lets you change a style element.
 
+Alarms are represented inserting in the code a _table_ tag with an attribute _data-alarmgroup_, whose content is the alarmgroup you want to represent:
+
+```
+<table class="alarms"  data-alarmgroup="alarms1">
+```
+If you want to see a historical register, only add it the attribute _data-historical_.
+
+Another element you can represent is a graphic trend with historical values. It is done via a _div_ with an attribute _data-trend_, whose content is the tags you want to represent separated by semicolons. However, it needs that you previously have stored these values in a database with the output _DataBaseOutput_.
