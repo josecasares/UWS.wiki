@@ -109,6 +109,7 @@ The code in _j.js_ is thought so that the SCADA developers don't have to worry f
 ```
 
 Automatically, the code will open the websocket and append the necessary code to the dinamic elements in the page. It looks for any tag with an attribute _data-dir_. This attribute must contain the associated tag names in the engine. Through WSHandle, these HTML tags will subscribe to their engine tags. Every time one of the values changes in the engine tags, it will be automatically sent to the browser tags. And if you change something in the browser, the engine will be updated without delay.
+
 The HTML tags available for dynamic actualization are _input_ (_text_ and _checkbox_), _p_, _span_ and _div_. The last ones are read only. For example, the following elements would represent SCADA tags:
 
 ```
@@ -118,3 +119,5 @@ The HTML tags available for dynamic actualization are _input_ (_text_ and _check
 <span data-dir="real1"> </span>
 <div data-dir="bool2">X</div>
 ```
+There are some attributes that give you more control over the representation: _data-transform_ introduces a scaling, and _data-css_ lets you change a style element.
+
