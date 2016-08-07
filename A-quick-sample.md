@@ -25,11 +25,12 @@ And import it into the ensemble:
 ```python
 ensemble.import_tags("vars1.csv")
 ```
-Now, we only have to **deploy** the engine (it does some important things, as starting the communication), and to launch the **web server**. The webserver needs two ports; the first one is for the browser, and tipically is the port 80.
+Now, we only have to **deploy** the engine (it does some important things, as starting the communication), and to launch the **web server**.
+
 ```python
 ensemble.deploy()
 
-UWServer(ensemble,8080,8081)
+UWServer(ensemble)
 ```
 ### Programming the interface
 The interface is defined in HTML. There are some files in Javascript and CSS that take care of the communication, representation and so on. You only must keep them and this structure in your html:
