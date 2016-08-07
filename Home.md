@@ -6,7 +6,5 @@ UWS (Universal Web SCADA) is a development enviroment to build SCADA (Supervisor
 
 [The structure](The structure)
 
-[Engine](Engine)
-
 [Interface](Interface)
 
