@@ -100,3 +100,21 @@ UWS has its own webserver, defined in the class **UWServer**. The instantiation 
 * One port to open a websocket for a fast communication between the browser and the engine (8081 by default).
 * The relative path to the HTTP files in host (the default is _/www_).
 
+The communication via websocket uses a special protocol defined in the class **WSHandle**. It talks to the javascript functions defined in the library _j.js_, and data is sent in JSON.
+The code in _j.js_ is thought so that the SCADA developers don't have to worry for the details. You only have to include a call in your _html_:
+
+```
+<script src="uws/jquery.js"></script>
+<script src="uws/j.js"></script>
+```
+
+Automatically, the code will open the websocket and append the necessary code to the dinamic elements in the page. It looks for any tag with an attribute _data-dir_. This attribute must contain the associated tag names in the engine. Through WSHandle, these HTML tags will subscribe to their engine tags. Every time one of the values changes in the engine tags, it will be automatically sent to the browser tags. And if you change something in the browser, the engine will be updated without delay.
+The HTML tags available for dynamic actualization are _input_ (_text_ and _checkbox_), _p_, _span_ and _div_. The last ones are read only. For example, the following elements would represent SCADA tags:
+
+```
+<input type="text" data-dir="real1"/>
+<input type="checkbox" data-dir="bool1"/>
+<span data-dir="text1"> </span>
+<span data-dir="real1"> </span>
+<div data-dir="bool2">X</div>
+```
