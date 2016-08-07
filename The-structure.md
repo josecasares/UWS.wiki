@@ -92,6 +92,11 @@ The ensemble is the heart of the SCADA. It is a combination of the previous elem
 
 In other words, if your project hasn't anything special, you can forget all the previous, define your tags and alarms tables and run your SCADA simply calling these three methods. If you haven't done it yet, please read [A quick sample](A quick sample).
 
-
-
 ### The Webserver
+
+UWS has its own webserver, defined in the class **UWServer**. The instantiation requires these parameters:
+* The Ensemble that the webserver is going to work with.
+* One port to serve the HTTP files (80 by default).
+* One port to open a websocket for a fast communication between the browser and the engine (8081 by default).
+* The relative path to the HTTP files in host (the default is _/www_).
+
